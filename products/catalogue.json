@@ -3,9 +3,10 @@
     {
       "name": "Bac-Water - 10mg",
       "description": "bacteriostatic water",
-      "image": "/media/1000151025.png",
+      "image": "/media/1000151457.png",
       "category": "PEPTIDE",
-      "price": 20,
+      "price": 10,
+      "sale_price": 6.5,
       "strength": "10 mg",
       "volume": "10 mL",
       "featured": false,
@@ -14,9 +15,10 @@
     {
       "name": "BPC-157 - 10mg",
       "description": "BPC-157 (Body Protective Compound-157) is a synthetic peptide—a lab-made chain of 15 amino acids—modeled after a protein found in human gastric juice. (HEALING)",
-      "image": "/media/1000148885.png",
+      "image": "/media/1000151462.png",
       "category": "PEPTIDE",
       "price": 90,
+      "sale_price": 75,
       "strength": "10 mg",
       "volume": "10 mL",
       "featured": false,
@@ -25,7 +27,7 @@
     {
       "name": "GHK-CU - 100mg",
       "description": "GHK-Cu (glycyl-L-histidyl-L-lysine copper) is a naturally occurring copper-binding tripeptide found in human plasma, saliva, and urine. Discovered in 1973, it acts as a copper carrier and signaling molecule involved in tissue repair, regeneration, and remodeling. (HEALING/REPAIR)",
-      "image": "/media/1000148886.png",
+      "image": "/media/1000151466.png",
       "category": "PEPTIDE",
       "price": 110,
       "strength": "100 mg",
@@ -36,7 +38,7 @@
     {
       "name": "MOTS-C - 10mg",
       "description": "MOTS-c (Mitochondrial ORF of the 12S rRNA Type-C) is a 16-amino-acid peptide encoded by the mitochondrial genome that helps regulate cellular energy and metabolic stress. Discovered in 2015, it acts as a signaling molecule that responds to exercise and metabolic stress to influence glucose and fat metabolism. (HEALTH/STAMINA)",
-      "image": "/media/1000148887.png",
+      "image": "/media/1000151460.png",
       "category": "PEPTIDE",
       "price": 110,
       "strength": "10 mg",
@@ -47,7 +49,7 @@
     {
       "name": "MT-2 - 10mg",
       "description": "Melanotan II (MT-2) is a synthetic, lab-made cyclic peptide of seven amino acids that mimics the natural hormone alpha-melanocyte-stimulating hormone (α-MSH). (TANNING/LIBIDO)",
-      "image": "/media/1000148888.png",
+      "image": "/media/1000151459.png",
       "category": "PEPTIDE",
       "price": 90,
       "strength": "10 mg",
@@ -58,7 +60,7 @@
     {
       "name": "RT10 - 10mg",
       "description": "Retatrutide (also known as LY-3437943) is an investigational, once-weekly injectable peptide being developed by Eli Lilly and Company for obesity, type 2 diabetes, and related metabolic conditions. It is a \"triple agonist\" that activates three hormone receptors—GLP-1, GIP, and glucagon—and is currently in Phase III clinical trials rather than approved for commercial or therapeutic use. (WEIGHT)",
-      "image": "/media/1000148889.png",
+      "image": "/media/1000151464.png",
       "category": "PEPTIDE",
       "price": 110,
       "strength": "10 mg",
@@ -69,7 +71,7 @@
     {
       "name": "RT20 - 20mg",
       "description": "Retatrutide (also known as LY-3437943) is an investigational, once-weekly injectable peptide being developed by Eli Lilly and Company for obesity, type 2 diabetes, and related metabolic conditions. It is a \"triple agonist\" that activates three hormone receptors—GLP-1, GIP, and glucagon—and is currently in Phase III clinical trials rather than approved for commercial or therapeutic use. (WEIGHT)",
-      "image": "/media/1000148890.png",
+      "image": "/media/1000151463.png",
       "category": "PEPTIDE",
       "price": 140,
       "strength": "20 mg",
@@ -80,7 +82,7 @@
     {
       "name": "Semaglutide - 10mg",
       "description": "Semaglutide is a GLP-1 receptor agonist prescription medication used alongside diet and exercise to manage type 2 diabetes and chronic weight. (WEIGHT)",
-      "image": "/media/1000148891.png",
+      "image": "/media/1000151458.png",
       "category": "PEPTIDE",
       "price": 120,
       "strength": "10 mg",
@@ -91,7 +93,7 @@
     {
       "name": "Sustanon 250mg",
       "description": "Sustanon 250 is an injectable androgenic medicine containing four testosterone esters in oil, primarily prescribed to treat confirmed testosterone deficiency (hypogonadism) in men. (GORILLA-LBS)",
-      "image": "/media/1000148892.png",
+      "image": "/media/1000151476.png",
       "category": "OIL",
       "price": 150,
       "strength": "250 mg/mL",
@@ -102,7 +104,7 @@
     {
       "name": "TB-500 - 10mg",
       "description": "TB-500 (Ac-LKKTETQ) is a synthetic, seven-amino-acid peptide fragment based on the active sequence (amino acids 17–23) of thymosin beta-4, a naturally occurring protein involved in cell movement and tissue repair. It is widely promoted online for injury recovery and wound healing. (HEALING)",
-      "image": "/media/1000148893.png",
+      "image": "/media/1000151461.png",
       "category": "PEPTIDE",
       "price": 90,
       "strength": "10 mg",
@@ -113,7 +115,7 @@
     {
       "name": "Testosterone enanthate - 250mg",
       "description": "Testosterone enanthate is a long-acting, injectable esterified form of the natural hormone testosterone used primarily as replacement therapy for low or absent testosterone.Biological activity: Once cleaved in the body, free testosterone binds directly to androgen receptors or converts into dihydrotestosterone (DHT) or estradiol to support male sex characteristics, muscle mass, and bone density.",
-      "image": "/media/1000148743.png",
+      "image": "/media/1000151475.jpg",
       "category": "OIL",
       "price": 130,
       "strength": "250mg",
@@ -124,7 +126,7 @@
     {
       "name": "Testosterone Suspension - 100mg",
       "description": "• Unesterified Formula: Because no ester group is attached, the body absorbs it quickly once injected.\n• Rapid Onset & Short Duration: It enters the bloodstream rapidly and clears much faster than long-acting oil-based esters (such as testosterone cypionate, enanthate, or undecanoate), causing sharper peaks and quicker drops in blood levels.",
-      "image": "/media/1000148895.png",
+      "image": "/media/1000151472.jpg",
       "category": "OIL",
       "price": 130,
       "strength": "100mg",
@@ -135,7 +137,7 @@
     {
       "name": "TRENABOL - 100mg",
       "description": "Trenbolone is a potent synthetic anabolic-androgenic steroid (AAS) in the nandrolone group, originally developed for veterinary use in livestock to increase muscle growth and appetite. It is not approved for human medical use. (GORILLA-LBS)",
-      "image": "/media/1000148896.png",
+      "image": "/media/1000151469.jpg",
       "category": "oil",
       "price": 150,
       "strength": "100mg",
