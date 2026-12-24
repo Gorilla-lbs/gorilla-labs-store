@@ -70,10 +70,29 @@ function renderProducts(){let a=products.filter(p=>p.active!==false);let el=docu
 function add(i){let p=products.filter(p=>p.active!==false)[i],f=cart.find(x=>x.name===p.name);if(f)f.qty++;else cart.push({...p,qty:1});renderCart();}
 function removeItem(i){cart.splice(i,1);renderCart();}
 function renderCart(){let n=cart.reduce((t,p)=>t+p.qty,0);count.textContent=n;barCount.textContent=n;cartItems.innerHTML=cart.length?cart.map((p,i)=>`<li><span>${esc(p.name)} × ${p.qty}</span><button class="btn alt" style="padding:3px 8px" onclick="removeItem(${i})">Remove</button></li>`).join(''):'<li>Your bag is empty.</li>';}
-function sendOrder(){if(!cart.length){alert('Your bag is empty.');return;}let n=String(settings.whatsapp_number||'').replace(/\D/g,'');if(!n){alert('WhatsApp is not connected yet. Add your number in Store settings when ready.');return;}let msg='Hello Gorilla Labs, I would like to place an order enquiry:\n'+cart.map(p=>'• '+p.name+' x '+p.qty+(p.price?' — +'\nPlease let me know how to arrange payment.';window.open('https://wa.me/'+n+'?text='+encodeURIComponent(msg),'_blank');}
-fetch('site-settings.json').then(r=>r.json()).then(s=>{settings=s;tagline.textContent=s.tagline||'';intro.textContent=s.hero_text||'';heading.innerHTML=esc(s.hero_heading||'').replace('WITHOUT','<span>WITHOUT</span>');let a='';const phone=String(s.whatsapp_number||'').replace(/\D/g,'');if(phone)a+=`<a class="btn alt" href="https://wa.me/${phone}" target="_blank" rel="noopener">WhatsApp: +61 468 633 645</a> `;if(s.contact_email)a+=`<a class="btn alt" href="mailto:${encodeURIComponent(s.contact_email)}">Email: ${esc(s.contact_email)}</a> `;if(s.instagram_url)a+=`<a class="btn alt" href="${s.instagram_url}" target="_blank" rel="noopener">Instagram</a> `;if(s.facebook_url)a+=`<a class="btn alt" href="${s.facebook_url}" target="_blank" rel="noopener">Facebook</a>`;socials.innerHTML=a;}).catch(()=>{});
-fetch('products/catalogue.json').then(r=>r.json()).then(d=>{products=d.products||[];renderProducts();}).catch(()=>renderProducts());
-</script></body></html>+p.price+' each':'')).join('\n\n')+'\nPlease let me know how to arrange payment.';window.open('https://wa.me/'+n+'?text='+encodeURIComponent(msg),'_blank');}
-fetch('site-settings.json').then(r=>r.json()).then(s=>{settings=s;tagline.textContent=s.tagline||'';intro.textContent=s.hero_text||'';heading.innerHTML=esc(s.hero_heading||'').replace('WITHOUT','<span>WITHOUT</span>');let a='';if(s.instagram_url)a+=`<a class="btn alt" href="${s.instagram_url}" target="_blank">Instagram</a> `;if(s.facebook_url)a+=`<a class="btn alt" href="${s.facebook_url}" target="_blank">Facebook</a>`;socials.innerHTML=a;}).catch(()=>{});
-fetch('products/catalogue.json').then(r=>r.json()).then(d=>{products=d.products||[];renderProducts();}).catch(()=>renderProducts());
+function sendOrder(){
+  if(!cart.length){alert('Your bag is empty.');return;}
+  const number=String(settings.whatsapp_number||'').replace(/\\D/g,'');
+  if(!number){alert('WhatsApp is not connected yet. Please contact Gorilla Labs directly.');return;}
+  const lines=cart.map(p=>'• '+p.name+' x '+p.qty+(p.price?' — $'+p.price+' each':''));
+  const message='Hello Gorilla Labs, I would like to place an order enquiry:\\n\\n'+lines.join('\\n')+'\\n\\nPlease let me know how to arrange payment.';
+  window.open('https://wa.me/'+number+'?text='+encodeURIComponent(message),'_blank','noopener');
+}
+fetch('site-settings.json').then(r=>r.json()).then(s=>{
+  settings=s;
+  tagline.textContent=s.tagline||'';
+  intro.textContent=s.hero_text||'';
+  heading.innerHTML=esc(s.hero_heading||'').replace('WITHOUT','<span>WITHOUT</span>');
+  let links='';
+  const phone=String(s.whatsapp_number||'').replace(/\\D/g,'');
+  if(phone) links+=`<a class="btn alt" href="https://wa.me/${phone}" target="_blank" rel="noopener">WhatsApp: +61 468 633 645</a> `;
+  if(s.contact_email) links+=`<a class="btn alt" href="mailto:${encodeURIComponent(s.contact_email)}">Email: ${esc(s.contact_email)}</a> `;
+  if(s.instagram_url) links+=`<a class="btn alt" href="${s.instagram_url}" target="_blank" rel="noopener">Instagram</a> `;
+  if(s.facebook_url) links+=`<a class="btn alt" href="${s.facebook_url}" target="_blank" rel="noopener">Facebook</a>`;
+  socials.innerHTML=links;
+}).catch(()=>{});
+fetch('products/catalogue.json').then(r=>r.json()).then(d=>{
+  products=d.products||[];
+  renderProducts();
+}).catch(()=>renderProducts());
 </script></body></html>
