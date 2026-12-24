@@ -57,7 +57,7 @@ export default {
         })
         .on("#socials", {
           element(element) {
-            element.append('<div class="contact-options" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><a class="btn" href="tel:+61468633645">Call +61 468 633 645</a><a class="btn alt" href="https://wa.me/61468633645" target="_blank" rel="noopener">WhatsApp us</a><a class="btn alt" href="mailto:gorillalbs@gmail.com">Email Gorilla Labs</a></div>', { html: true });
+            element.after('<div class="contact-options" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><a class="btn" href="tel:+61468633645">Call +61 468 633 645</a><a class="btn alt" href="https://wa.me/61468633645" target="_blank" rel="noopener">WhatsApp us</a><a class="btn alt" href="mailto:gorillalbs@gmail.com">Email Gorilla Labs</a></div>', { html: true });
           }
         })
         .on("footer", {
@@ -78,18 +78,12 @@ export default {
                   if (target && (targetText === "send order via whatsapp" || targetText === "submit order" || targetText === "checkout")) {
                     event.preventDefault(); event.stopPropagation();
                     if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
-                    const removeButtons = Array.from(document.querySelectorAll("button, a, [role='button']")).filter((node) => normalise(node.innerText || node.textContent) === "remove");
-                    const items = removeButtons.map((removeButton) => {
-                      let row = removeButton.parentElement;
-                      while (row && row !== document.body) {
-                        const removeCount = Array.from(row.querySelectorAll("button, a, [role='button']")).filter((node) => normalise(node.innerText || node.textContent) === "remove").length;
-                        const rowText = (row.innerText || row.textContent || "").replace(/\\bremove\\b/ig, "").replace(/\\s+/g, " ").trim();
-                        if (removeCount === 1 && rowText) break;
-                        row = row.parentElement;
-                      }
-                      if (!row || row === document.body) return "";
-                      return (row.innerText || row.textContent || "").replace(/\\bremove\\b/ig, "").replace(/\\s+/g, " ").trim();
-                    }).filter(Boolean);
+                    const cartList = document.querySelector("#cartItems");
+                    const items = cartList ? Array.from(cartList.querySelectorAll(":scope > li")).map((row) => {
+                      const copy = row.cloneNode(true);
+                      copy.querySelectorAll("button, a, [role='button']").forEach((control) => control.remove());
+                      return (copy.innerText || copy.textContent || "").replace(/\\s+/g, " ").trim();
+                    }).filter((item) => item && normalise(item) !== "your bag is empty.") : [];
                     const message = ["Hi Gorilla Labs, I'd like to place an order:", "", ...(items.length ? [items.map((item) => "- " + item).join(String.fromCharCode(10, 10))] : ["Please confirm the items in my bag."]), "", "Please confirm availability and the total. Thank you."].join(String.fromCharCode(10));
                     window.location.href = whatsapp + "?text=" + encodeURIComponent(message); return;
                   }
