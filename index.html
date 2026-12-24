@@ -35,7 +35,7 @@ nav a:hover{color:#0787f5}
 .price{color:#0a69bd}
 .empty{border-color:#a9c8e4;color:#607a92;background:#fafdff;border-radius:14px}
 .contact{border-left:4px solid #0787ed}
-.cartlist li{border-bottom-color:#d9e5f0}
+.cartlist li{border-bottom-color:#d9e5f0;padding:14px 0;gap:14px}.contact-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}.contact-links .btn{margin:0}
 footer{border-top:1px solid #d8e5f1;color:#62758a}
 footer strong{color:#153b60}
 .cartbar{background:rgba(255,255,255,.97);border-top:1px solid #d3e2ef;box-shadow:0 -8px 26px rgba(25,75,120,.08);color:#153653}
@@ -60,7 +60,7 @@ footer strong{color:#153b60}
 <section class="content" id="brand"><div class="wrap"><div class="kicker">DISCOVER THE RANGE</div><h2>Shop by category</h2><div class="categories"><a class="cat" href="#shop"><h3>Supplements</h3><p>Everyday wellness essentials</p></a><a class="cat" href="#shop"><h3>Beauty &amp; Skincare</h3><p>Beauty and personal-care products</p></a><a class="cat" href="#shop"><h3>Apparel &amp; Merchandise</h3><p>Coming soon</p></a></div></div></section>
 <section class="content" id="shop"><div class="wrap"><div class="kicker">GORILLA LABS COLLECTION</div><h2>Shop products</h2><p class="muted">Add items to your bag and send your order enquiry through WhatsApp.</p><div class="products" id="products"></div></div></section>
 <section class="content" id="cart"><div class="wrap"><div class="contact"><div class="kicker">YOUR BAG</div><h2>Order summary</h2><ul class="cartlist" id="cartItems"><li>Your bag is empty.</li></ul><button class="btn" onclick="sendOrder()">Send order via WhatsApp</button><p class="muted">Payment is arranged directly with Gorilla Labs.</p></div></div></section>
-<section class="content" id="contact"><div class="wrap"><div class="contact"><div class="kicker">GET IN TOUCH</div><h2>Contact Gorilla Labs</h2><div id="socials"></div></div></div></section></main>
+<section class="content" id="contact"><div class="wrap"><div class="contact"><div class="kicker">GET IN TOUCH</div><h2>Contact Gorilla Labs</h2><div id="socials" class="contact-links"></div></div></div></section></main>
 <footer><div class="wrap"><strong>GORILLA LABS</strong><br><small>Wellness • Beauty • Everyday Performance</small></div></footer>
 <div class="cartbar"><div><strong><span id="barCount">0</span> items in bag</strong><br><small>Order enquiry — payment arranged directly</small></div><a class="btn" href="#cart">View bag</a></div>
 <script>
@@ -70,7 +70,10 @@ function renderProducts(){let a=products.filter(p=>p.active!==false);let el=docu
 function add(i){let p=products.filter(p=>p.active!==false)[i],f=cart.find(x=>x.name===p.name);if(f)f.qty++;else cart.push({...p,qty:1});renderCart();}
 function removeItem(i){cart.splice(i,1);renderCart();}
 function renderCart(){let n=cart.reduce((t,p)=>t+p.qty,0);count.textContent=n;barCount.textContent=n;cartItems.innerHTML=cart.length?cart.map((p,i)=>`<li><span>${esc(p.name)} × ${p.qty}</span><button class="btn alt" style="padding:3px 8px" onclick="removeItem(${i})">Remove</button></li>`).join(''):'<li>Your bag is empty.</li>';}
-function sendOrder(){if(!cart.length){alert('Your bag is empty.');return;}let n=String(settings.whatsapp_number||'').replace(/\D/g,'');if(!n){alert('WhatsApp is not connected yet. Add your number in Store settings when ready.');return;}let msg='Hello Gorilla Labs, I would like to place an order enquiry:\n'+cart.map(p=>p.name+' x '+p.qty+(p.price?' — $'+p.price+' each':'')).join('\n')+'\nPlease let me know how to arrange payment.';window.open('https://wa.me/'+n+'?text='+encodeURIComponent(msg),'_blank');}
+function sendOrder(){if(!cart.length){alert('Your bag is empty.');return;}let n=String(settings.whatsapp_number||'').replace(/\D/g,'');if(!n){alert('WhatsApp is not connected yet. Add your number in Store settings when ready.');return;}let msg='Hello Gorilla Labs, I would like to place an order enquiry:\n'+cart.map(p=>'• '+p.name+' x '+p.qty+(p.price?' — +'\nPlease let me know how to arrange payment.';window.open('https://wa.me/'+n+'?text='+encodeURIComponent(msg),'_blank');}
+fetch('site-settings.json').then(r=>r.json()).then(s=>{settings=s;tagline.textContent=s.tagline||'';intro.textContent=s.hero_text||'';heading.innerHTML=esc(s.hero_heading||'').replace('WITHOUT','<span>WITHOUT</span>');let a='';const phone=String(s.whatsapp_number||'').replace(/\D/g,'');if(phone)a+=`<a class="btn alt" href="https://wa.me/${phone}" target="_blank" rel="noopener">WhatsApp: +61 468 633 645</a> `;if(s.contact_email)a+=`<a class="btn alt" href="mailto:${encodeURIComponent(s.contact_email)}">Email: ${esc(s.contact_email)}</a> `;if(s.instagram_url)a+=`<a class="btn alt" href="${s.instagram_url}" target="_blank" rel="noopener">Instagram</a> `;if(s.facebook_url)a+=`<a class="btn alt" href="${s.facebook_url}" target="_blank" rel="noopener">Facebook</a>`;socials.innerHTML=a;}).catch(()=>{});
+fetch('products/catalogue.json').then(r=>r.json()).then(d=>{products=d.products||[];renderProducts();}).catch(()=>renderProducts());
+</script></body></html>+p.price+' each':'')).join('\n\n')+'\nPlease let me know how to arrange payment.';window.open('https://wa.me/'+n+'?text='+encodeURIComponent(msg),'_blank');}
 fetch('site-settings.json').then(r=>r.json()).then(s=>{settings=s;tagline.textContent=s.tagline||'';intro.textContent=s.hero_text||'';heading.innerHTML=esc(s.hero_heading||'').replace('WITHOUT','<span>WITHOUT</span>');let a='';if(s.instagram_url)a+=`<a class="btn alt" href="${s.instagram_url}" target="_blank">Instagram</a> `;if(s.facebook_url)a+=`<a class="btn alt" href="${s.facebook_url}" target="_blank">Facebook</a>`;socials.innerHTML=a;}).catch(()=>{});
 fetch('products/catalogue.json').then(r=>r.json()).then(d=>{products=d.products||[];renderProducts();}).catch(()=>renderProducts());
 </script></body></html>
