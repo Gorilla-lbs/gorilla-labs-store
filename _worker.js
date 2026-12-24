@@ -55,14 +55,14 @@ export default {
             </style>`, { html: true });
           }
         })
-        .on('a[href="#contact"]', {
-          element(element) {
-            element.setAttribute("href", "mailto:gorillalbs@gmail.com");
-          }
-        })
         .on("#socials", {
           element(element) {
-            element.append('<a class="btn alt" href="mailto:gorillalbs@gmail.com">Email Gorilla Labs</a>', { html: true });
+            element.append('<div class="contact-options" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><a class="btn" href="tel:+61468633645">Call +61 468 633 645</a><a class="btn alt" href="https://wa.me/61468633645" target="_blank" rel="noopener">WhatsApp us</a><a class="btn alt" href="mailto:gorillalbs@gmail.com">Email Gorilla Labs</a></div>', { html: true });
+          }
+        })
+        .on("footer", {
+          element(element) {
+            element.append('<div class="wrap" style="padding-top:12px"><a href="tel:+61468633645">Call us: +61 468 633 645</a></div>', { html: true });
           }
         })
         .on("body", {
@@ -93,10 +93,7 @@ export default {
                     const message = ["Hi Gorilla Labs, I'd like to place an order:", "", ...(items.length ? [items.map((item) => "- " + item).join(String.fromCharCode(10, 10))] : ["Please confirm the items in my bag."]), "", "Please confirm availability and the total. Thank you."].join(String.fromCharCode(10));
                     window.location.href = whatsapp + "?text=" + encodeURIComponent(message); return;
                   }
-                  const clickedContact = target && (targetText === "contact" || targetText === "get in touch" || targetText === "contact gorilla labs" || targetText.includes("get in touch") || targetText.includes("contact gorilla labs"));
-                  if (clickedContact) { event.preventDefault(); event.stopPropagation(); if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation(); window.location.href = email; }
-                }, true);
-                document.querySelectorAll('a[href*="contact"], a[href*="#contact"]').forEach((link) => { link.setAttribute("href", email); link.removeAttribute("target"); });
+                  }, true);
               })();
             </script>`, { html: true });
           }
