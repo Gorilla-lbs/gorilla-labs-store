@@ -90,7 +90,7 @@ export default {
                       if (!row || row === document.body) return "";
                       return (row.innerText || row.textContent || "").replace(/\\bremove\\b/ig, "").replace(/\\s+/g, " ").trim();
                     }).filter(Boolean);
-                    const message = ["Hi Gorilla Labs, I'd like to place an order:", "", ...(items.length ? items.map((item) => "- " + item) : ["Please confirm the items in my bag."]), "", "Please confirm availability and the total. Thank you."].join("\\n");
+                    const message = ["Hi Gorilla Labs, I'd like to place an order:", "", ...(items.length ? [items.map((item) => "- " + item).join("\\n\\n")] : ["Please confirm the items in my bag."]), "", "Please confirm availability and the total. Thank you."].join("\\n");
                     window.location.href = whatsapp + "?text=" + encodeURIComponent(message); return;
                   }
                   const clickedContact = target && (targetText === "contact" || targetText === "get in touch" || targetText === "contact gorilla labs" || targetText.includes("get in touch") || targetText.includes("contact gorilla labs"));
