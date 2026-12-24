@@ -60,7 +60,7 @@ export default {
             element.append(`<script>
               (() => {
                 const email = "mailto:gorillalbs@gmail.com";
-                const whatsapp = "https://wa.me/61416300006";
+                const whatsapp = "https://wa.me/61468633645";
                 const normalise = (value) => (value || "").replace(/\\s+/g, " ").trim().toLowerCase();
                 document.addEventListener("click", (event) => {
                   const target = event.target && event.target.closest ? event.target.closest("button, a, [role='button'], input[type='submit']") : null;
