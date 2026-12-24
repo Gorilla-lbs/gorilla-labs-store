@@ -55,6 +55,16 @@ export default {
             </style>`, { html: true });
           }
         })
+        .on('a[href="#contact"]', {
+          element(element) {
+            element.setAttribute("href", "mailto:gorillalbs@gmail.com");
+          }
+        })
+        .on("#socials", {
+          element(element) {
+            element.append('<a class="btn alt" href="mailto:gorillalbs@gmail.com">Email Gorilla Labs</a>', { html: true });
+          }
+        })
         .on("body", {
           element(element) {
             element.append(`<script>
