@@ -75,7 +75,7 @@ function sendOrder(){
   const number=String(settings.whatsapp_number||'').replace(/\\D/g,'');
   if(!number){alert('WhatsApp is not connected yet. Please contact Gorilla Labs directly.');return;}
   const lines=cart.map(p=>'• '+p.name+' x '+p.qty+(p.price?' — $'+p.price+' each':''));
-  const message='Hello Gorilla Labs, I would like to place an order enquiry:\\n\\n'+lines.join('\\n')+'\\n\\nPlease let me know how to arrange payment.';
+  const message='Hello Gorilla Labs, I would like to place an order enquiry:\n\n'+lines.join('\n\n')+'\n\nPlease let me know how to arrange payment.';
   window.open('https://wa.me/'+number+'?text='+encodeURIComponent(message),'_blank','noopener');
 }
 fetch('site-settings.json').then(r=>r.json()).then(s=>{
