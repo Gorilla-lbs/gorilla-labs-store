@@ -50,9 +50,22 @@ export default {
               footer strong{color:#153b60}
               .cartbar{background:rgba(255,255,255,.97);border-top:1px solid #d3e2ef;box-shadow:0 -8px 26px rgba(25,75,120,.08);color:#153653;backdrop-filter:blur(12px)}
               .cartbar small{color:#6c8094}
+              .promo-banner{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:30px 22px 28px;background:radial-gradient(ellipse at 80% 50%,rgba(0,132,235,.18),transparent 38%),linear-gradient(115deg,#fff 0%,#edf6ff 55%,#dceeff 100%);border-bottom:1px solid #cfe2f4;box-shadow:0 10px 28px rgba(25,85,140,.08)}
+              .promo-banner:before{content:"";position:absolute;z-index:-1;inset:0;background-image:url('/media/1000151025.png');background-repeat:no-repeat;background-position:8% 52%;background-size:auto 135%;opacity:.20;pointer-events:none}
+              .promo-banner .promo-kicker{font-size:11px;font-weight:900;letter-spacing:.24em;color:#087ee8;text-transform:uppercase}
+              .promo-banner h2{margin:7px 0 2px;color:#12385d;font-size:clamp(24px,4vw,42px);line-height:1.08;font-weight:900;letter-spacing:-.035em;text-transform:uppercase}
+              .promo-banner .promo-sub{margin:5px 0 8px;color:#087ee8;font-size:clamp(14px,2vw,20px);font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+              .promo-banner .promo-date{margin:0;color:#536b82;font-size:13px;font-weight:700;letter-spacing:.04em}
+              @media(max-width:600px){.promo-banner{padding:24px 16px 22px}.promo-banner:before{background-position:0 center;background-size:auto 110%;opacity:.12}.promo-banner .promo-kicker{font-size:9px;letter-spacing:.16em}.promo-banner .promo-date{font-size:12px}}
+
               @media(max-width:760px){.hero{padding:50px 0 42px}.hero:before{right:-10%;width:58vw;height:68%;opacity:.2}.hero h1{max-width:100%;font-size:clamp(42px,11vw,62px)}.hero p{max-width:100%}.content{padding:44px 0}.head{gap:12px}}
               @media(max-width:470px){.hero:before{right:-18%;width:78vw;height:58%;opacity:.13}.top{letter-spacing:.1em}.cartbar{padding:9px 12px}}
             </style>`, { html: true });
+          }
+        })
+        .on("header", {
+          element(element) {
+            element.after('<section class="promo-banner" aria-label="Christmas and New Year special"><div class="promo-kicker">Gorilla Labs seasonal promotion</div><h2>Christmas &amp; New Year Special</h2><div class="promo-sub">Special Offers · Limited-Time Promotion</div><p class="promo-date">Running until 15 January 2027</p></section>', { html: true });
           }
         })
         .on("#socials", {
