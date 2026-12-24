@@ -63,11 +63,6 @@ export default {
             </style>`, { html: true });
           }
         })
-        .on("header", {
-          element(element) {
-            element.after('<section class="promo-banner" aria-label="Christmas and New Year special"><div class="promo-kicker">Gorilla Labs seasonal promotion</div><h2>Christmas &amp; New Year Special</h2><div class="promo-sub">Special Offers · Limited-Time Promotion</div><p class="promo-date">Running until 15 January 2027</p></section>', { html: true });
-          }
-        })
         .on("#socials", {
           element(element) {
             element.after('<div class="contact-options" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><a class="btn" href="tel:+61468633645">Call +61 468 633 645</a><a class="btn alt" href="https://wa.me/61468633645" target="_blank" rel="noopener">WhatsApp us</a><a class="btn alt" href="mailto:gorillalbs@gmail.com">Email Gorilla Labs</a></div>', { html: true });
