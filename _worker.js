@@ -47,7 +47,7 @@ footer{border-color:#dce6f0;color:#63758a}
 </style><script>
               (() => {
                 const email = "mailto:gorillalbs@gmail.com";
-                const whatsapp = "https://wa.me/61416300006";
+                const whatsapp = "https://wa.me/61468633645";
 
                 const normalise = (value) => (value || "").replace(/\\s+/g, " ").trim().toLowerCase();
 
