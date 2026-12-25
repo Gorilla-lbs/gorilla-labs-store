@@ -63,11 +63,6 @@ export default {
             </style>`, { html: true });
           }
         })
-        .on("#socials", {
-          element(element) {
-            element.after('<div class="contact-options" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px"><a class="btn" href="tel:+61468633645">Call +61 468 633 645</a><a class="btn alt" href="https://wa.me/61468633645" target="_blank" rel="noopener">WhatsApp us</a><a class="btn alt" href="mailto:gorillalbs@gmail.com">Email Gorilla Labs</a></div>', { html: true });
-          }
-        })
         .on("footer", {
           element(element) {
             element.append('<div class="wrap" style="padding-top:12px"><a href="tel:+61468633645">Call us: +61 468 633 645</a></div>', { html: true });
